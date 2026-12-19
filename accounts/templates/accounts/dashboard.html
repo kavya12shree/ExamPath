@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | ExamPath</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0eaff, #f4eaff, #e5f4ff);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(120deg, #102e5c, #2563eb, #6d28d9);
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(23, 59, 112, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 29px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 27px;
+        }
+
+        .logo span {
+            color: #d9c6ff;
+        }
+
+        .logout {
+            background: white;
+            color: #173b70;
+            padding: 11px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #dbeafe;
+            transform: translateY(-3px);
+        }
+
+        /* Main Container */
+        .container {
+            padding: 45px 8%;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            background: linear-gradient(120deg, #173b70, #2563eb, #7c3aed);
+            color: white;
+            padding: 40px;
+            border-radius: 22px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+            transform: perspective(1000px) rotateX(1deg);
+        }
+
+        .welcome h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            color: #e0eaff;
+            font-size: 17px;
+            margin: 9px 0;
+        }
+
+        /* Dashboard Heading */
+        .section-title {
+            color: #173b70;
+            font-size: 27px;
+            margin-bottom: 25px;
+        }
+
+        /* 3D Cards */
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            perspective: 1000px;
+        }
+
+        .module {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow:
+                0 8px 0 #cbd9f0,
+                0 15px 25px rgba(23, 59, 112, 0.15);
+            border: 1px solid white;
+            transition: all 0.35s ease;
+        }
+
+        .module:hover {
+            transform: translateY(-12px) rotateX(5deg) rotateY(-3deg);
+            box-shadow:
+                0 8px 0 #a5bce8,
+                0 25px 35px rgba(37, 99, 235, 0.25);
+        }
+
+        .module h3 {
+            color: #173b70;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .module p {
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 50px;
+            margin-bottom: 15px;
+        }
+
+        .module a {
+            display: inline-block;
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .module a:hover {
+            color: #7c3aed;
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .container {
+                padding: 30px 5%;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <div>Exam<span>Path</span></div>
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout">Logout ↗</a>
+    </header>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h1>Welcome, {{ request.user.first_name|default:request.user.username }}!</h1>
+            <p>Your exam success journey starts here.</p>
+            <p>Prepare smarter. Practice better. Achieve your goals.</p>
+        </div>
+
+        <h2 class="section-title">🚀 Student Dashboard</h2>
+
+        <div class="modules">
+
+            <div class="module">
+                <h3>👤 My Profile</h3>
+                <p>View and manage your student information.</p>
+                <a href="{% url 'profile' %}">View Profile →</a>
+            </div>
+
+            <div class="module">
+                <h3>📚 Exam Information</h3>
+                <p>Explore competitive exams and their details.</p>
+                <a href="{% url 'exam_information' %}">Explore Exams →</a>
+            </div>
+
+            <div class="module">
+                <h3>🎯 Exam Guidance</h3>
+                <p>Find exams based on your qualifications and goals.</p>
+                <a href="{% url 'exam_guidance' %}">Get Guidance →</a>
+            </div>
+
+            <div class="module">
+                <h3>📅 Study Planner</h3>
+                <p>Create and organize your daily study schedule.</p>
+                <a href="{% url 'study_planner' %}">Open Study Planner →</a>
+            </div>
+
+            <div class="module">
+                <h3>📝 Mock Tests</h3>
+                <p>Practice questions and test your knowledge.</p>
+                <a href="{% url 'mock_tests' %}">Start Mock Tests →</a>
+            </div>
+
+            <div class="module">
+                <h3>📊 Performance Tracking</h3>
+                <p>Track your test scores and learning progress.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        © 2026 ExamPath | Your Exam Success Journey
+    </footer>
+
+</body>
+</html>

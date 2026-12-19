@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | ExamPath</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+        }
+
+        header {
+            background: #173b70;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px #00000015;
+        }
+
+        h2 {
+            text-align: center;
+            color: #173b70;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #173b70;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #285da0;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .register a {
+            color: #173b70;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2 style="color:white; text-align:left;">ExamPath</h2>
+    </header>
+
+    <div class="container">
+
+        <h2>Student Login</h2>
+
+        {% if error %}
+            <p style="color:red; text-align:center;">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        {% if success %}
+            <p style="color:green; text-align:center;">
+                {{ success }}
+            </p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Enter your username" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="register">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register here</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

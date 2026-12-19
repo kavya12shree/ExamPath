@@ -1,0 +1,156 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPath - Your Exam Success Journey</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+        }
+
+        .logo-text {
+            font-size: 29px;
+            font-weight: bold;
+            color: #173b70;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            color: #7c3aed;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #173b70;
+            margin-left: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #7c3aed;
+        }
+
+        /* Welcome Section */
+        .container {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        h1 {
+            color: #173b70;
+            font-size: 42px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .button {
+            display: inline-block;
+            background: #173b70;
+            color: white;
+            padding: 14px 28px;
+            margin: 15px 8px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #285da0;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+                padding: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">Exam<span>Path</span></div>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login/">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <h1>Welcome to ExamPath!</h1>
+
+        <p>Your journey towards exam success starts here.</p>
+
+        <p>Prepare smarter. Practice better. Achieve your goals.</p>
+
+        <a href="/login/" class="button">Student Login</a>
+
+        <a href="{% url 'register' %}" class="button">
+            Register Now
+        </a>
+
+    </div>
+
+</body>
+</html>
+```

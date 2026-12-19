@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | ExamPath</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+            background:
+                radial-gradient(circle at top left, #312e81, transparent 40%),
+                radial-gradient(circle at bottom right, #164e9b, transparent 40%),
+                linear-gradient(135deg, #080d24, #111a3b, #171044);
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 22px 8%;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        header h2 {
+            color: #8abaff;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px #438cff;
+        }
+
+        .main {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            perspective: 1200px;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.09);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.45),
+                inset 0 1px 2px rgba(255,255,255,0.2);
+            transform: rotateX(3deg) rotateY(-3deg);
+            transition: 0.5s ease;
+        }
+
+        .profile-card:hover {
+            transform: rotateX(0deg) rotateY(0deg) translateY(-8px);
+            box-shadow:
+                0 30px 70px rgba(0,0,0,0.5),
+                0 0 25px rgba(73,145,255,0.25);
+        }
+
+        .profile-icon {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            background: linear-gradient(145deg, #5b8cff, #773bdb);
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.4),
+                0 0 25px rgba(91,140,255,0.7),
+                inset 0 3px 8px rgba(255,255,255,0.4);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 29px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aebfe8;
+            margin-bottom: 30px;
+        }
+
+        .detail {
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 13px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            overflow-wrap: anywhere;
+        }
+
+        .detail:hover {
+            transform: translateY(-4px) scale(1.02);
+            background: rgba(80,130,255,0.15);
+            border-color: #659cff;
+        }
+
+        .detail strong {
+            display: block;
+            color: #83b7ff;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .detail span {
+            color: white;
+            font-size: 17px;
+        }
+
+        .button-area {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 28px;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #397cff, #783de0);
+            box-shadow: 0 8px 20px rgba(65,100,255,0.4);
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(90,120,255,0.7);
+        }
+
+        @media (max-width: 600px) {
+            .profile-card {
+                padding: 25px 20px;
+                transform: none;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>ExamPath</h2>
+    </header>
+
+    <main class="main">
+
+        <div class="profile-card">
+
+            <div class="profile-icon">👩‍🎓</div>
+
+            <h1>My Student Profile</h1>
+            <p class="subtitle">Welcome to your ExamPath account</p>
+
+            <div class="detail">
+                <strong>FULL NAME</strong>
+                <span>{{ request.user.get_full_name|default:request.user.username }}</span>
+            </div>
+
+            <div class="detail">
+                <strong>USERNAME</strong>
+                <span>{{ request.user.username }}</span>
+            </div>
+
+            <div class="detail">
+                <strong>EMAIL ADDRESS</strong>
+                <span>{{ request.user.email|default:"Not provided" }}</span>
+            </div>
+
+            <div class="button-area">
+                <a href="{% url 'dashboard' %}" class="button">
+                    ← Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+
+

@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner | ExamPath</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f0ff, #dce8fa, #f1f5fb);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #102b55, #24569a);
+            color: white;
+            padding: 22px 8%;
+            box-shadow: 0 8px 20px rgba(0,30,80,0.3);
+            border-bottom: 3px solid #6ba5ff;
+        }
+
+        header h2 {
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 2px 3px 8px rgba(0,0,0,0.4);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 35px;
+            background: linear-gradient(145deg, #ffffff, #eaf1fc);
+            border-radius: 18px;
+            border: 1px solid white;
+            box-shadow:
+                10px 10px 25px rgba(23,59,112,0.16),
+                -5px -5px 15px rgba(255,255,255,0.9);
+            transition: 0.4s ease;
+        }
+
+        .container:hover {
+            box-shadow:
+                15px 18px 35px rgba(23,59,112,0.2),
+                -5px -5px 15px rgba(255,255,255,0.9);
+        }
+
+        h2 {
+            color: #173b70;
+            text-align: center;
+            font-size: 27px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #173b70;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-top: 9px;
+            border: 1px solid #cbd8eb;
+            border-radius: 9px;
+            background: #f8faff;
+            color: #333;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            outline: none;
+            box-shadow: inset 2px 2px 5px rgba(23,59,112,0.07);
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #4388df;
+            box-shadow: 0 0 10px rgba(67,136,223,0.3);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            background: linear-gradient(135deg, #173b70, #326fc1);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 7px 15px rgba(23,59,112,0.3);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 22px rgba(23,59,112,0.4);
+            background: linear-gradient(135deg, #285da0, #4388df);
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b5c9e8, transparent);
+            margin: 40px 0;
+        }
+
+        .plan-card {
+            background: linear-gradient(145deg, #ffffff, #eaf1fc);
+            padding: 22px;
+            margin-top: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #173b70;
+            box-shadow:
+                5px 5px 12px rgba(23,59,112,0.12),
+                -3px -3px 10px white;
+            transition: 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-7px) scale(1.01);
+            box-shadow: 0 12px 22px rgba(23,59,112,0.2);
+        }
+
+        .plan-card h3 {
+            color: #173b70;
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .plan-card p {
+            color: #555;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .plan-card strong {
+            color: #173b70;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            background: #f1f5fb;
+            border-radius: 9px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+            color: #173b70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #4388df;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px 15px;
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ExamPath</h2>
+</header>
+
+<div class="container">
+
+    <h2>Daily Study Planner</h2>
+
+    <p class="intro">
+        Organize your daily study activities and prepare effectively.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Study Date</label>
+        <input type="date" name="study_date" required>
+
+        <label>Subject</label>
+        <input type="text" name="subject"
+               placeholder="Enter subject name" required>
+
+        <label>Study Topic</label>
+        <input type="text" name="topic"
+               placeholder="Enter topic" required>
+
+        <label>Start Time</label>
+        <input type="time" name="start_time" required>
+
+        <label>End Time</label>
+        <input type="time" name="end_time" required>
+
+        <label>Study Notes</label>
+        <textarea name="notes" rows="4"
+                  placeholder="Enter your study notes"></textarea>
+
+        <button type="submit">+ Add Study Plan</button>
+    </form>
+
+    <hr>
+
+    <h2>Your Study Plans</h2>
+
+    {% if plans %}
+
+        {% for plan in plans %}
+
+            <div class="plan-card">
+
+                <h3>📚 {{ plan.subject }}</h3>
+
+                <p>
+                    <strong>Topic:</strong> {{ plan.topic }}
+                </p>
+
+                <p>
+                    <strong>Date:</strong> {{ plan.study_date }}
+                </p>
+
+                <p>
+                    <strong>Time:</strong>
+                    {{ plan.start_time }} - {{ plan.end_time }}
+                </p>
+
+                <p>
+                    <strong>Notes:</strong>
+                    {{ plan.notes|default:"No notes added." }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-message">
+            You haven't added any study plans yet.
+        </p>
+
+    {% endif %}
+
+    <a href="{% url 'dashboard' %}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
+
+

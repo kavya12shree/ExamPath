@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Take Mock Test | ExamPath</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            margin: 0;
+        }
+
+        header {
+            background: #173b70;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        h2, h3 {
+            color: #173b70;
+        }
+
+        .question {
+            margin: 25px 0;
+            padding: 15px;
+            background: #f1f5fb;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0;
+        }
+
+        button {
+            background: #173b70;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">ExamPath</h2>
+</header>
+
+<div class="container">
+
+    <h2>{{ test.title }}</h2>
+    <p>{{ test.description }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for question in questions %}
+            <div class="question">
+
+                <h3>Question {{ forloop.counter }}</h3>
+
+                <p>{{ question.question_text }}</p>
+
+                <label>
+                    <input type="radio" name="question_{{ question.id }}" value="A" required>
+                    A. {{ question.option_a }}
+                </label>
+
+                <label>
+                    <input type="radio" name="question_{{ question.id }}" value="B">
+                    B. {{ question.option_b }}
+                </label>
+
+                <label>
+                    <input type="radio" name="question_{{ question.id }}" value="C">
+                    C. {{ question.option_c }}
+                </label>
+
+                <label>
+                    <input type="radio" name="question_{{ question.id }}" value="D">
+                    D. {{ question.option_d }}
+                </label>
+
+            </div>
+        {% empty %}
+            <p>No questions are available for this test.</p>
+        {% endfor %}
+
+        {% if questions %}
+            <button type="submit">Submit Test</button>
+        {% endif %}
+
+    </form>
+
+</div>
+
+</body>
+</html>

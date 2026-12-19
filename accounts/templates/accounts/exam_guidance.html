@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Guidance | ExamPath</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f0ff, #dce8fa, #f1f5fb);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #102b55, #24569a);
+            color: white;
+            padding: 22px 8%;
+            box-shadow: 0 8px 20px rgba(0,30,80,0.3);
+            border-bottom: 3px solid #6ba5ff;
+        }
+
+        header h2 {
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 2px 3px 8px rgba(0,0,0,0.4);
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 35px;
+            background: linear-gradient(145deg, #ffffff, #eaf1fc);
+            border-radius: 18px;
+            box-shadow:
+                10px 10px 25px rgba(23,59,112,0.16),
+                -5px -5px 15px rgba(255,255,255,0.9);
+            border: 1px solid white;
+            transition: 0.4s ease;
+        }
+
+        .container:hover {
+            box-shadow:
+                15px 18px 35px rgba(23,59,112,0.2),
+                -5px -5px 15px rgba(255,255,255,0.9);
+        }
+
+        h2 {
+            color: #173b70;
+            text-align: center;
+            font-size: 27px;
+        }
+
+        .intro {
+            color: #666;
+            line-height: 1.7;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 22px;
+            font-weight: bold;
+            color: #173b70;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            margin-top: 9px;
+            border: 1px solid #cbd8eb;
+            border-radius: 9px;
+            background: #f8faff;
+            color: #333;
+            font-size: 15px;
+            outline: none;
+            box-shadow: inset 2px 2px 5px rgba(23,59,112,0.07);
+            transition: 0.3s;
+        }
+
+        select:focus {
+            border-color: #4388df;
+            box-shadow: 0 0 10px rgba(67,136,223,0.3);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            background: linear-gradient(135deg, #173b70, #326fc1);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 7px 15px rgba(23,59,112,0.3);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 22px rgba(23,59,112,0.4);
+            background: linear-gradient(135deg, #285da0, #4388df);
+        }
+
+        .back {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: #173b70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #4388df;
+        }
+
+        .results {
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .results h2 {
+            margin-bottom: 22px;
+        }
+
+        .exam-card {
+            background: linear-gradient(145deg, #ffffff, #eaf1fc);
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 12px;
+            border-left: 5px solid #173b70;
+            box-shadow:
+                5px 5px 12px rgba(23,59,112,0.12),
+                -3px -3px 10px white;
+            transition: 0.3s ease;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-7px) scale(1.02);
+            box-shadow: 0 12px 22px rgba(23,59,112,0.2);
+        }
+
+        .exam-card h3 {
+            color: #173b70;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .exam-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .note {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 20px;
+            padding: 12px;
+            background: #eaf1fc;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px 15px;
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2 style="color:white; text-align:left;">ExamPath</h2>
+    </header>
+
+    <div class="container">
+
+        <h2>Personalized Exam Guidance</h2>
+
+        <p class="intro">
+            Select your details to explore competitive exams
+            that may match your interests and career goals.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Educational Qualification</label>
+            <select name="qualification" required>
+                <option value="">Select Qualification</option>
+                <option value="12th">12th Pass</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Graduate">Graduate</option>
+                <option value="Postgraduate">Postgraduate</option>
+            </select>
+
+            <label>Area of Interest</label>
+            <select name="interest" required>
+                <option value="">Select Interest</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Administration">Civil Services / Administration</option>
+                <option value="Banking">Banking and Finance</option>
+                <option value="Government">General Government Jobs</option>
+                <option value="Railway">Railway Jobs</option>
+            </select>
+
+            <label>Career Goal</label>
+            <select name="career_goal" required>
+                <option value="">Select Career Goal</option>
+                <option value="Technical">Technical Career</option>
+                <option value="Officer">Government Officer</option>
+                <option value="Banking">Banking Career</option>
+                <option value="General">Government Job</option>
+            </select>
+
+            <button type="submit">Find Suitable Exams</button>
+
+        </form>
+
+        {% if submitted %}
+            <div class="results">
+
+                <h2>Recommended Exams for You</h2>
+
+                {% if recommended_exams %}
+
+                    {% for exam in recommended_exams %}
+                        <div class="exam-card">
+                            <h3>{{ exam.name }}</h3>
+                            <p>{{ exam.description }}</p>
+                        </div>
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No matching exams found. Try different selections.</p>
+
+                {% endif %}
+
+                <p class="note">
+                    Note: These are general suggestions.
+                    Check official exam notifications for exact eligibility.
+                </p>
+
+            </div>
+        {% endif %}
+
+        <a href="{% url 'dashboard' %}" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>
+
+

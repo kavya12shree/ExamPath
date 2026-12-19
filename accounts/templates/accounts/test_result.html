@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Result | ExamPath</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            margin: 0;
+        }
+
+        header {
+            background: #173b70;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        h2 {
+            color: #173b70;
+        }
+
+        .score {
+            font-size: 28px;
+            font-weight: bold;
+            color: #173b70;
+            margin: 25px;
+        }
+
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 20px;
+            background: #173b70;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">ExamPath</h2>
+</header>
+
+<div class="container">
+
+    <h2>Test Completed!</h2>
+
+    <p>{{ test.title }}</p>
+
+    <div class="score">
+        Your Score: {{ score }} / {{ total_questions }}
+    </div>
+
+    <p>Keep practicing to improve your performance.</p>
+
+    <a href="{% url 'mock_tests' %}">Try Another Test</a>
+
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+
+</div>
+
+</body>
+</html>
